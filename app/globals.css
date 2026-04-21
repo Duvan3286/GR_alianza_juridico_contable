@@ -1,0 +1,138 @@
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* ----------------------------- */
+/* TIPOGRAFÍA */
+/* ----------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+
+/* ----------------------------- */
+/* TEMA CLARO & GLOBALES */
+/* ----------------------------- */
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #F8F9FA; /* ← Blanco Lino */
+  color: #415A77; /* ← Gris Carbón */
+  margin: 0;
+  padding: 0;
+}
+
+
+/* ----------------------------- */
+/* COMPONENTES Tailwind Personalizados */
+/* ----------------------------- */
+.container {
+  @apply max-w-7xl mx-auto px-4;
+}
+
+.card {
+  @apply bg-white shadow-md rounded-xl p-6 transition hover:shadow-lg;
+  border-top: 4px solid #C5A059; /* ← Dorado Prestigio */
+}
+
+.btn-primary {
+  @apply bg-[#1B263B] text-white px-6 py-3 rounded-xl hover:bg-[#415A77] transition; /* ← Azul Medianoche / Gris Carbón */
+}
+
+.btn-secondary {
+  @apply bg-[#C5A059] text-[#1B263B] px-6 py-3 rounded-xl hover:bg-[#A48A6F] transition; /* ← Dorado Prestigio */
+}
+
+.input {
+  @apply px-4 py-3 rounded-lg border border-[#415A77] focus:outline-none focus:ring-2 focus:ring-[#C5A059]; /* ← Gris Carbón / Dorado */
+}
+
+a {
+  @apply text-[#1B263B] hover:text-[#C5A059] transition; /* ← Azul Medianoche / Dorado Prestigio */
+}
+
+
+/* ----------------------------- */
+/* CORRECCIONES REACT-DATEPICKER */
+/* ----------------------------- */
+
+/* Asegura que el calendario sea interactivo y responsive en móvil */
+.react-datepicker {
+  /* Z-index alto para asegurar que no sea bloqueado */
+  z-index: 50; 
+  /* Responsividad en el ancho */
+  width: 100%; 
+  max-width: 100%; 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid hsl(var(--border));
+}
+
+/* LA CORRECCIÓN CLAVE PARA MÓVIL (Touch Interaction) */
+.react-datepicker__day-name,
+.react-datepicker__day,
+.react-datepicker__time-name {
+    /* Esto instruye al navegador a registrar el toque como un clic y no como un scroll/swipe */
+    touch-action: manipulation !important;
+}
+
+/* Asegura que los días sean seleccionables */
+.react-datepicker__day {
+  cursor: pointer;
+  z-index: 60; 
+}
+
+/* Estilos visuales basados en tus variables */
+.react-datepicker__header {
+  background-color: hsl(var(--primary)); 
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+}
+
+.react-datepicker__current-month,
+.react-datepicker__day-name {
+  color: hsl(var(--primary-foreground)); 
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected,
+.react-datepicker__day:hover {
+  background-color: hsl(var(--accent)) !important; 
+  color: hsl(var(--accent-foreground)) !important; 
+  border-radius: 9999px; 
+}
+
+
+
+/* ----------------------------- */
+/* VARIABLES DE COLOR PERSONALIZADAS */
+/* ----------------------------- */
+@layer base {
+  :root {
+    --background: 210 17% 98%; /* ← Blanco Lino #F8F9FA */
+    --foreground: 214 30% 37%; /* ← Gris Carbón #415A77 */
+    --primary: 219 37% 17%; /* ← Azul Medianoche #1B263B */
+    --primary-foreground: 0 0% 100%; 
+    --secondary: 214 30% 37%; /* ← Gris Carbón #415A77 */
+    --secondary-foreground: 30 15% 25%; 
+    --accent: 39 48% 56%; /* ← Dorado Prestigio #C5A059 */
+    --accent-foreground: 0 0% 100%; 
+    --card: 30 20% 100%; 
+    --card-foreground: 30 15% 25%;
+    --border: 214 30% 50%; /* ← Gris Carbón suavizado */
+    --ring: 39 48% 56%; /* ← Dorado Prestigio */
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
